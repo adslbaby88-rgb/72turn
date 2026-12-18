@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>易經72變規則手冊（正式版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+--green:#0e3d2f; --green-deep:#0a2e23; --green-soft:#e7efe9;
+--gold:#b8912a; --gold-bright:#d4af37;
+--paper:#fbfaf5; --card:#ffffff; --ink:#22302a; --ink-soft:#52635a;
+--line:#ddd6c2; --accent-bg:#f4efdd;
+}
+@media (prefers-color-scheme: dark){
+:root{
+--green-soft:#16382c; --paper:#0c1f18; --card:#122a20; --ink:#e9e4d2;
+--ink-soft:#a9b8ad; --line:#2c4a3b; --accent-bg:#1a3527; --gold:#d4af37;
+}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto}}
+body{
+margin:0; background:var(--paper); color:var(--ink);
+font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
+font-size:17px; line-height:1.85;
+padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+section{scroll-margin-top:118px}
+.wrap{max-width:820px; margin:0 auto; padding:0 20px}
+
+/* ── 封面 ─────────────────────────────── */
+.cover{
+background:radial-gradient(120% 90% at 50% 0%, #15503c 0%, var(--green) 55%, var(--green-deep) 100%);
+color:#f3ecd7; text-align:center; padding:64px 20px 56px;
+}
+.cover p{text-align:center}
+.cover .slogan{letter-spacing:.55em; text-indent:.55em; font-size:15px; color:#e8dfc2; margin:0}
+.cover .rule{width:72px; height:2px; background:var(--gold-bright); margin:22px auto; border:0}
+.cover h1{font-size:clamp(44px,11vw,68px); font-weight:900; letter-spacing:.08em; margin:0; line-height:1.2}
+.cover .subtitle{font-size:clamp(20px,5vw,27px); letter-spacing:.85em; text-indent:.85em; margin:14px 0 0; font-weight:600}
+.cover .motto{font-size:17px; letter-spacing:.3em; text-indent:.3em; margin:0; color:#efe6c8}
+.cover-cards{display:flex; justify-content:center; align-items:flex-end; gap:clamp(14px,5vw,40px); margin:42px 0 8px}
+.cover-cards figure{margin:0}
+.cover-cards img{width:clamp(72px,20vw,104px); height:auto; display:block; filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.cover-cards .mid img{width:clamp(84px,23vw,120px)}
+.cover-cards figcaption{margin-top:10px; font-size:14px; letter-spacing:.2em; color:#e8dfc2}
+.cover .author{margin:34px 0 0; font-size:17px; letter-spacing:.15em}
+.cover .edition{margin:6px 0 0; font-size:15px; color:#cfd8c9; letter-spacing:.12em}
+
+/* ── 章節導覽 ─────────────────────────── */
+nav.chapters{
+position:sticky; top:0; z-index:20;
+background:color-mix(in srgb, var(--paper) 92%, transparent);
+backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+border-bottom:1px solid var(--line);
+}
+nav.chapters .wrap{display:flex; flex-wrap:wrap; gap:6px; padding-top:10px; padding-bottom:10px}
+nav.chapters a{
+font-family:"Noto Sans TC",sans-serif; font-size:14px; font-weight:500;
+color:var(--ink); text-decoration:none; padding:7px 13px; min-height:36px;
+display:inline-flex; align-items:center;
+border:1px solid var(--line); border-radius:999px; background:var(--card);
+}
+nav.chapters a:hover, nav.chapters a:focus-visible{border-color:var(--gold); color:var(--gold)}
+
+/* ── 內文 ─────────────────────────────── */
+main{padding:8px 0 40px}
+h2.chapter{
+font-size:clamp(25px,6vw,32px); font-weight:900; color:var(--green);
+margin:56px 0 6px; padding-bottom:12px; border-bottom:2px solid var(--gold);
+letter-spacing:.04em; line-height:1.4;
+}
+@media (prefers-color-scheme: dark){ h2.chapter{color:#e9e4d2}}
+h3{font-size:20px; font-weight:700; margin:34px 0 8px; color:var(--ink)}
+p{margin:12px 0; text-align:justify}
+ul,ol{margin:12px 0; padding-left:1.4em}
+li{margin:7px 0; text-align:justify}
+.note{
+background:var(--accent-bg); border:1px solid var(--line); border-radius:12px;
+padding:16px 20px; margin:20px 0;
+}
+.note p{margin:6px 0}
+strong{font-weight:700}
+
+table{width:100%; border-collapse:collapse; margin:18px 0; font-size:15.5px; line-height:1.6}
+th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+th{background:var(--green-soft); font-weight:700; white-space:nowrap}
+td.num, th.num{text-align:center; white-space:nowrap}
+@media (max-width:560px){
+body{font-size:16px}
+table{font-size:13.5px}
+th,td{padding:7px 7px}
+th{white-space:normal}
+td.num, th.num{white-space:normal}
+th,td{overflow-wrap:anywhere}
+}
+
+/* 目錄 */
+.toc{list-style:none; padding:0; margin:20px 0}
+.toc li{margin:0; border-bottom:1px dotted var(--line)}
+.toc a{
+display:flex; align-items:baseline; gap:14px; padding:13px 4px; min-height:44px;
+color:var(--ink); text-decoration:none;
+}
+.toc a:hover .toc-title,.toc a:focus-visible .toc-title{color:var(--gold)}
+.toc .toc-no{font-weight:700; color:var(--gold); white-space:nowrap; min-width:4.2em}
+.toc .toc-title{flex:1}
+.toc .toc-page{color:var(--ink-soft); font-family:"Noto Sans TC",sans-serif; font-size:14px}
+
+/* 牌圖展示 */
+.card-row{display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-end; gap:18px 26px; margin:26px 0}
+.card-row figure{margin:0; text-align:center}
+.card-row img{width:84px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 6px 10px rgba(20,40,30,.25))}
+.card-row figcaption{margin-top:8px; font-size:14.5px; line-height:1.55}
+.card-row figcaption .sub{display:block; color:var(--ink-soft); font-size:13px}
+.card-row .op{align-self:center; font-size:26px; font-weight:700; color:var(--gold); padding-bottom:34px}
+.card-row .result{align-self:center; font-size:17px; font-weight:700; padding-bottom:34px; text-align:left}
+.card-row .result .sub{display:block; font-weight:400; color:var(--ink-soft); font-size:14px}
+
+/* 28對綜卦 */
+.pairs{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:20px 0}
+@media (max-width:560px){.pairs{grid-template-columns:1fr}}
+.pair{
+background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 16px;
+}
+.pair .pair-name{font-weight:700; font-size:17px}
+.pair .pair-name .no{color:var(--gold); margin-right:.5em}
+.pair .pair-theme{color:var(--ink-soft); font-size:14.5px; margin-top:2px}
+
+/* 附錄二斷語 */
+.gua{
+background:var(--card); border:1px solid var(--line); border-radius:14px;
+padding:18px 20px; margin:14px 0; scroll-margin-top:118px;
+}
+.gua h4{margin:0 0 4px; font-size:18.5px; font-weight:700}
+.gua .meta{font-family:"Noto Sans TC",sans-serif; font-size:13.5px; color:var(--ink-soft); margin:0 0 8px; text-align:left}
+.gua p{margin:6px 0}
+.pair-head{font-size:20px; font-weight:900; margin:38px 0 4px; color:var(--green)}
+@media (prefers-color-scheme: dark){.pair-head{color:#e9e4d2}}
+.pair-head .theme{font-size:15.5px; font-weight:600; color:var(--gold)}
+
+/* 六十四卦索引 */
+.index64{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:20px 0}
+@media (max-width:560px){.index64{grid-template-columns:repeat(2,1fr)}}
+.index64 a{
+display:flex; align-items:center; justify-content:center; min-height:44px;
+padding:8px 4px; text-align:center; text-decoration:none; color:var(--ink);
+background:var(--card); border:1px solid var(--line); border-radius:10px; font-size:15.5px;
+}
+.index64 a:hover,.index64 a:focus-visible{border-color:var(--gold); color:var(--gold)}
+
+.play-link{word-break:break-all; font-family:"Noto Sans TC",sans-serif; font-size:14.5px}
+.play-link a{color:var(--gold)}
+
+footer{
+border-top:2px solid var(--gold); margin-top:64px; padding:30px 20px 46px; text-align:center;
+}
+footer .motto{letter-spacing:.3em; text-indent:.3em; margin:0 0 8px}
+footer p{margin:4px 0; text-align:center; color:var(--ink-soft); font-size:15px}
+
+#to-toc{
+position:fixed; right:16px; z-index:30;
+bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+font-family:"Noto Sans TC",sans-serif; font-size:14px; font-weight:700;
+color:#f3ecd7; background:var(--green); border:1px solid var(--gold-bright);
+border-radius:999px; padding:11px 18px; min-height:44px; cursor:pointer;
+box-shadow:0 8px 20px rgba(10,40,30,.35);
+opacity:1;
+}
+#to-toc.show{opacity:1; pointer-events:auto}
+@media print{
+nav.chapters, #to-toc{display:none}
+.cover{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<header class="cover">
+<p class="slogan">占卜 × 遊戲 × 易學</p>
+<hr class="rule" />
+<h1>易經72變</h1>
+<p class="subtitle">規則手冊</p>
+<hr class="rule" />
+<p class="motto">以卦為牌、以變為道</p>
+<div class="cover-cards">
+<figure><img src="data:image/png;base64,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" alt="地天泰卦牌" /><figcaption>地天泰</figcaption></figure>
+<figure class="mid"><img src="data:image/png;base64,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" alt="水火既濟卦牌" /><figcaption>水火既濟</figcaption></figure>
+<figure><img src="data:image/png;base64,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" alt="天地否卦牌" /><figcaption>天地否</figcaption></figure>
+</div>
+<p class="author">作者：陳易生</p>
+<p class="edition">正式版：2026年12月17日</p>
+</header>
+
+<nav class="chapters" aria-label="章節導覽">
+<div class="wrap">
+<a href="#toc">總目錄</a>
+<a href="#ch1">第一章</a>
+<a href="#ch2">第二章</a>
+<a href="#ch3">第三章</a>
+<a href="#ch4">第四章</a>
+<a href="#ch5">第五章</a>
+<a href="#ch6">第六章</a>
+<a href="#app1">附錄一</a>
+<a href="#app2">附錄二・斷語</a>
+<a href="#index64">六十四卦索引</a>
+<a href="#revisions">修訂紀錄</a>
+</div>
+</nav>
+
+<main class="wrap">
+
+<section id="toc">
+<h2 class="chapter">總目錄</h2>
+<ul class="toc">
+<li><a href="#ch1"><span class="toc-no">第一章</span><span class="toc-title">核心思想與牌組結構</span><span class="toc-page">3</span></a></li>
+<li><a href="#ch2"><span class="toc-no">第二章</span><span class="toc-title">牌面與符號說明</span><span class="toc-page">6</span></a></li>
+<li><a href="#ch3"><span class="toc-no">第三章</span><span class="toc-title">基本玩法：配對、湊組與胡牌</span><span class="toc-page">7</span></a></li>
+<li><a href="#ch4"><span class="toc-no">第四章</span><span class="toc-title">旋轉、榮胡與聽牌</span><span class="toc-page">9</span></a></li>
+<li><a href="#ch5"><span class="toc-no">第五章</span><span class="toc-title">行氣定案與胡局解卦</span><span class="toc-page">10</span></a></li>
+<li><a href="#ch6"><span class="toc-no">第六章</span><span class="toc-title">計分與未來發展</span><span class="toc-page">11</span></a></li>
+<li><a href="#app1"><span class="toc-no">附錄一</span><span class="toc-title">電子對局版說明</span><span class="toc-page">12</span></a></li>
+<li><a href="#app2"><span class="toc-no">附錄二</span><span class="toc-title">六十四卦&#12304;觀局悟心：最終斷語&#12305;全輯</span><span class="toc-page">13</span></a></li>
+</ul>
+<div class="note">
+<p><strong>一句話玩法：</strong>2人局，每人起手4張，輪流摸一棄一；湊齊「一組對卦＋一組湊組」共5張即胡牌。卦牌可隨時旋轉成綜卦，聽牌時對方打出所需卦亦可榮胡。</p>
+</div>
+</section>
+
+<section id="ch1">
+<h2 class="chapter">第一章　核心思想與牌組結構</h2>
+
+<h3>一、易道之本：不易為體、變易為用</h3>
+<p>《易經》以「一陰一陽之謂道」，揭示天地萬象的運行法則。本遊戲以此為根本，將「不易」與「變易」二道融為一體，構成七十二張卦牌之全系統，象徵宇宙運行的循環與再生。</p>
+<p>「不易」者，常而不變，為天地定位之根本；「變易」者，隨時應化，為萬事萬物之運行。當不易為體、變易為用，則整副牌組如《易》之全書，具生、成、化、藏之道。「八不易」為靜體，「二十八變」為動用，兩者交織成一套完整的「七十二變」系統：八卦為基，如八音之律；二十八對為變，如七絃之音；靜動相生，成「易之全道」。</p>
+<p>在遊戲中，不易八卦掌管定勢，決定局勢之根；變易五十六卦掌管流勢，影響局勢之轉。當靜動交融、體用合一，即構成「一局之道」。本遊戲結合占卜、遊戲與易學：以卦為牌行運對局，胡局之後再依斷語觀局悟心。</p>
+
+<h3>二、牌組總構：72張</h3>
+<p>「72」指72張卦牌，而非八卦加六十四卦。全副牌分為兩大類：</p>
+<table>
+<thead><tr><th>類別</th><th>組成</th><th class="num">張數</th><th>象徵</th></tr></thead>
+<tbody>
+<tr><td>不易八卦</td><td>乾、坤、頤、大過、坎、離、小過、中孚，每卦2張</td><td class="num">16張</td><td>體卦：常而不變的自然法則</td></tr>
+<tr><td>變易五十六卦</td><td>28對綜卦互映，每卦1張</td><td class="num">56張</td><td>用卦：陰陽互轉、剛柔相感</td></tr>
+<tr><td><strong>合計</strong></td><td>六十四卦卦象，不易八卦各多1張</td><td class="num"><strong>72張</strong></td><td></td></tr>
+</tbody>
+</table>
+<p>每一對變易卦互為鏡像，如天地互照、心境互應；不易八卦則為「常理之門」，代表八種恆常的宇宙原型：乾為天、坤為地、頤為養、大過為任、坎為陷、離為明、小過為慎、中孚為誠。它們構成宇宙的穩定結構，也為變易五十六卦提供運行基準。</p>
+<p>七十二變非僅遊戲之數，更象徵「易道無窮」。不易者，體道之常；變易者，化道之機。玩家在對局間所行之每一步，皆如天地運行：由定而動，由動而化，由化而成——以變觀常，以常御變，萬象皆通，易道自明。</p>
+
+<h3>三、不易八卦（16張）</h3>
+<p>不易八卦為天地八方之本，兩張相同成對，共八組。此為「體卦」，象徵自然法則恆定不移；旋轉後仍為自身（見第四章）。</p>
+<table>
+<thead><tr><th>全卦名</th><th>上下卦</th><th>先天數與配色</th><th>體卦德性</th><th class="num">張數</th></tr></thead>
+<tbody>
+<tr><td>乾為天</td><td>乾下乾上</td><td>上乾1/下乾1｜藍色</td><td>剛健自強</td><td class="num">2張</td></tr>
+<tr><td>坤為地</td><td>坤下坤上</td><td>上坤8/下坤8｜黃色</td><td>厚德載物</td><td class="num">2張</td></tr>
+<tr><td>山雷頤</td><td>震下艮上</td><td>上艮7/下震4｜黑色</td><td>養德修身</td><td class="num">2張</td></tr>
+<tr><td>澤風大過</td><td>巽下兌上</td><td>上兌2/下巽5｜黑色</td><td>棟樑之任</td><td class="num">2張</td></tr>
+<tr><td>坎為水</td><td>坎下坎上</td><td>上坎6/下坎6｜綠色</td><td>陷險中正</td><td class="num">2張</td></tr>
+<tr><td>離為火</td><td>離下離上</td><td>上離3/下離3｜紅色</td><td>明而麗物</td><td class="num">2張</td></tr>
+<tr><td>雷山小過</td><td>艮下震上</td><td>上震4/下艮7｜黑色</td><td>謹慎適度</td><td class="num">2張</td></tr>
+<tr><td>風澤中孚</td><td>兌下巽上</td><td>上巽5/下兌2｜黑色</td><td>誠信中正</td><td class="num">2張</td></tr>
+</tbody>
+</table>
+
+<h3>四、八卦先天數與配色</h3>
+<p>八卦符號各有先天數值，用以輔助遊戲機制（湊組連續判定即依此數，見第三章）；數字編碼以先天數順序標號，便於配對及檢索。</p>
+<table>
+<thead><tr><th>八卦</th><th class="num">乾（天）</th><th class="num">兌（澤）</th><th class="num">離（火）</th><th class="num">震（雷）</th><th class="num">巽（風）</th><th class="num">坎（水）</th><th class="num">艮（山）</th><th class="num">坤（地）</th></tr></thead>
+<tbody>
+<tr><th>先天數</th><td class="num">1</td><td class="num">2</td><td class="num">3</td><td class="num">4</td><td class="num">5</td><td class="num">6</td><td class="num">7</td><td class="num">8</td></tr>
+<tr><th>配色</th><td class="num">藍</td><td class="num">黑</td><td class="num">紅</td><td class="num">黑</td><td class="num">黑</td><td class="num">綠</td><td class="num">黑</td><td class="num">黃</td></tr>
+</tbody>
+</table>
+<div class="note">
+<p>先天數順序：乾1、兌2、離3、震4、巽5、坎6、艮7、坤8。湊組判定的連續以此為準，8之後接回1。</p>
+</div>
+
+<h3>五、變易五十六卦（56張）</h3>
+<p>變易卦以「綜卦互對」為配，兩卦為一組，共二十八對，每卦1張。此為「用卦」，象徵陰陽互轉、剛柔相感之道。此五十六卦為變動之象，代表世間萬事萬物的循環法則，是推演「七十二變」的根本。</p>
+<div class="pairs">
+<div class="pair"><div class="pair-name"><span class="no">1.</span>屯—蒙</div><div class="pair-theme">初生與啟蒙</div></div>
+<div class="pair"><div class="pair-name"><span class="no">2.</span>需—訟</div><div class="pair-theme">待時與爭理</div></div>
+<div class="pair"><div class="pair-name"><span class="no">3.</span>師—比</div><div class="pair-theme">組織與親附</div></div>
+<div class="pair"><div class="pair-name"><span class="no">4.</span>小畜—履</div><div class="pair-theme">聚力與慎行</div></div>
+<div class="pair"><div class="pair-name"><span class="no">5.</span>泰—否</div><div class="pair-theme">通與塞</div></div>
+<div class="pair"><div class="pair-name"><span class="no">6.</span>同人—大有</div><div class="pair-theme">同志與富盛</div></div>
+<div class="pair"><div class="pair-name"><span class="no">7.</span>謙—豫</div><div class="pair-theme">謙德與樂進</div></div>
+<div class="pair"><div class="pair-name"><span class="no">8.</span>隨—蠱</div><div class="pair-theme">順勢與革舊</div></div>
+<div class="pair"><div class="pair-name"><span class="no">9.</span>臨—觀</div><div class="pair-theme">臨上與察下</div></div>
+<div class="pair"><div class="pair-name"><span class="no">10.</span>噬嗑—賁</div><div class="pair-theme">剛決與文飾</div></div>
+<div class="pair"><div class="pair-name"><span class="no">11.</span>剝—復</div><div class="pair-theme">衰與回生</div></div>
+<div class="pair"><div class="pair-name"><span class="no">12.</span>無妄—大畜</div><div class="pair-theme">守正與養德</div></div>
+<div class="pair"><div class="pair-name"><span class="no">13.</span>咸—恆</div><div class="pair-theme">感通與恆久</div></div>
+<div class="pair"><div class="pair-name"><span class="no">14.</span>遯—大壯</div><div class="pair-theme">退與進</div></div>
+<div class="pair"><div class="pair-name"><span class="no">15.</span>晉—明夷</div><div class="pair-theme">光明與晦暗</div></div>
+<div class="pair"><div class="pair-name"><span class="no">16.</span>家人—睽</div><div class="pair-theme">合與離</div></div>
+<div class="pair"><div class="pair-name"><span class="no">17.</span>蹇—解</div><div class="pair-theme">困頓與解除</div></div>
+<div class="pair"><div class="pair-name"><span class="no">18.</span>損—益</div><div class="pair-theme">減與增</div></div>
+<div class="pair"><div class="pair-name"><span class="no">19.</span>夬—姤</div><div class="pair-theme">決與遇</div></div>
+<div class="pair"><div class="pair-name"><span class="no">20.</span>萃—升</div><div class="pair-theme">聚與升進</div></div>
+<div class="pair"><div class="pair-name"><span class="no">21.</span>困—井</div><div class="pair-theme">窮與資源</div></div>
+<div class="pair"><div class="pair-name"><span class="no">22.</span>革—鼎</div><div class="pair-theme">變革與成器</div></div>
+<div class="pair"><div class="pair-name"><span class="no">23.</span>震—艮</div><div class="pair-theme">動與止</div></div>
+<div class="pair"><div class="pair-name"><span class="no">24.</span>漸—歸妹</div><div class="pair-theme">漸進與歸正</div></div>
+<div class="pair"><div class="pair-name"><span class="no">25.</span>豐—旅</div><div class="pair-theme">盛滿與漂泊</div></div>
+<div class="pair"><div class="pair-name"><span class="no">26.</span>巽—兌</div><div class="pair-theme">入與悅</div></div>
+<div class="pair"><div class="pair-name"><span class="no">27.</span>渙—節</div><div class="pair-theme">散與約</div></div>
+<div class="pair"><div class="pair-name"><span class="no">28.</span>既濟—未濟</div><div class="pair-theme">成與未成</div></div>
+</div>
+<p>綜卦即把卦象上下顛倒所得之卦：泰顛倒為否、既濟顛倒為未濟。配對、旋轉與榮胡判定皆以此28對為準（不易八卦顛倒後仍為自身，故自成一對）。每對的主題與兩卦斷語，詳見附錄二。</p>
+</section>
+
+<section id="ch2">
+  <h2 class="chapter">第二章　牌面與符號說明</h2>
+
+  <h3>一、牌面設計理念</h3>
+  <p>《易經72變》以「象」為本，以「形」達意。每一張牌不僅是遊戲元素，更是宇宙秩序的縮影。牌面以卦象為核心，配合上卦、下卦等象徵符號，使玩家在遊戲中不僅能行牌制勝，更能「觀卦悟道」。設計原則為「以簡馭繁，以象傳神」。</p>
+
+  <h3>二、牌面結構：象、理、數</h3>
+  <ul>
+    <li><strong>象：</strong>牌面中央以六爻組成的卦象為主體。陽爻（—）表示剛健、主動、外顯；陰爻（– –）表示柔順、包容、內藏。上下兩卦組合而成六爻之象，對應六十四卦體系。</li>
+    <li><strong>理：</strong>每張牌另有卦名與德性關鍵詞，如乾卦「健以行道」、坤卦「順以成物」、損卦「減而得益」、益卦「施而無窮」，揭示卦的「君子之德」。</li>
+    <li><strong>數：</strong>八卦先天數乾1、兌2、離3、震4、巽5、坎6、艮7、坤8，用於湊組連續判定與檢索。</li>
+  </ul>
+
+  <h3>三、牌圖著色</h3>
+  <p>正式牌圖為麻將牌樣式：上卦三爻依上卦著色、下卦三爻依下卦著色。八卦配色為乾藍、兌黑、離紅、震黑、巽黑、坎綠、艮黑、坤黃。例如地天泰（乾下坤上）：下三爻乾藍、上三爻坤黃；水火既濟（離下坎上）：下三爻離紅、上三爻坎綠。</p>
+  <div class="card-row">
+    <figure><img src="data:image/png;base64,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" alt="乾為天卦牌" /><figcaption>乾為天<span class="sub">乾下乾上・藍</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="坤為地卦牌" /><figcaption>坤為地<span class="sub">坤下坤上・黃</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="山雷頤卦牌" /><figcaption>山雷頤<span class="sub">震下艮上・黑</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="水火既濟卦牌" /><figcaption>水火既濟<span class="sub">離下坎上・紅／綠</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="地天泰卦牌" /><figcaption>地天泰<span class="sub">乾下坤上・藍／黃</span></figcaption></figure>
+  </div>
+  <p>整副牌組將象（形）、數（理）、辭（意）融為一體。正如《繫辭》所言：「易有太極，是生兩儀，兩儀生四象，四象生八卦。」牌面即太極，符號即兩儀，玩家手中之變化，即「易」之流行。</p>
+</section>
+
+<section id="ch3">
+  <h2 class="chapter">第三章　基本玩法：配對、湊組與胡牌</h2>
+
+  <h3>一、核心理念</h3>
+  <p>基本玩法建立在「卦有對、勢有循、變有序」的原理上。牌組的目標，不在爭勝於對手，而在「通其理、順其勢」，以達和合之道。遊戲中以配對、湊組、胡局為三大目標。</p>
+
+  <h3>二、開局（2人局）</h3>
+  <ol>
+    <li>將全套72張卦牌洗勻，面朝下放於中央，構成「天池」。</li>
+    <li>由莊家分發，每人起手4張（象徵「四方安泰」）；2人局共發8張，天池餘64張。</li>
+    <li>每局開始定「天時」一卦，為本局氣象（電子對局版每局隨機定天時，見附錄一；實體版「氣籌定天時」屬後續擴充，見第六章未來發展）。</li>
+    <li>莊家先行，雙方輪流：摸一張、棄一張，手牌回到4張。</li>
+  </ol>
+
+  <h3>三、配對原理（雙卦成象）</h3>
+  <ul>
+    <li><strong>不易配對：</strong>八不易卦自成一對，如乾—乾、坤—坤、頤—頤。湊成任一對不易卦，象徵「守正得位」。</li>
+    <li><strong>變易配對（綜卦互映）：</strong>變易五十六卦互為鏡像對映（28對），如屯—蒙、泰—否、既濟—未濟。湊成任一組綜卦對，象徵「變中求通」。</li>
+  </ul>
+  <div class="card-row">
+    <figure><img src="data:image/png;base64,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" alt="地天泰卦牌" /><figcaption>地天泰</figcaption></figure>
+    <span class="op">＋</span>
+    <figure><img src="data:image/png;base64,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" alt="天地否卦牌" /><figcaption>天地否</figcaption></figure>
+    <span class="result">＝ 一組對卦<span class="sub">綜卦對：通與塞</span></span>
+  </div>
+
+  <h3>四、湊組規則（三張成組）</h3>
+  <p>三張牌的下卦相同，且上卦先天數連續，即可湊成一組。任意連續三張皆可成組；先天數8之後接回1，故上卦「坤8—乾1—兌2」亦為連續。本手冊只保留此原版慢局湊組，不採用對稱版或快局版。</p>
+  <div class="card-row">
+    <figure><img src="data:image/png;base64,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" alt="地天泰卦牌" /><figcaption>地天泰<span class="sub">下乾・上坤8</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="乾為天卦牌" /><figcaption>乾為天<span class="sub">下乾・上乾1</span></figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="澤天夬卦牌" /><figcaption>澤天夬<span class="sub">下乾・上兌2</span></figcaption></figure>
+    <span class="result">＝ 一組湊組<span class="sub">同下卦乾，上卦8-1-2連續</span></span>
+  </div>
+
+  <h3>五、行牌流程</h3>
+  <ol>
+    <li><strong>摸牌（引氣）：</strong>自天池取一張牌入手，象徵「吸納天地之新氣」，為變化之始。電子對局版新摸牌置於手牌最右，與原手牌稍作區隔。</li>
+    <li><strong>旋轉（可選）：</strong>摸牌前後皆可把手牌旋轉成綜卦，不限次數與時機（第四章）。</li>
+    <li><strong>胡牌判定：</strong>5張恰為一組對卦＋一組湊組，即可宣告胡牌（自摸）。</li>
+    <li><strong>棄牌（散氣）：</strong>未胡則棄一張至棄牌區，象徵「釋放舊氣」；對方若聽牌且正需此卦，榮胡成立（第四章）。棄牌非捨棄，而是調氣。</li>
+    <li>輪到對方，依序進行，至有人胡牌或天池摸完為止。</li>
+  </ol>
+
+  <h3>六、胡牌定義（成局之道）</h3>
+  <div class="note">
+    <p><strong>唯一胡牌牌型：一組對卦＋一組湊組，共5張。全手冊只此一種。</strong></p>
+  </div>
+  <p>《易經》言：「窮變之至，乃通乎久。」胡牌不僅是遊戲的終局，更象徵「道運之成」，即陰陽往復、動靜互根的圓滿狀態。胡局時公開手牌，並以最後完成胡牌的卦牌為主角解卦（第五章）。</p>
+
+  <h3>七、流局與守道勝</h3>
+  <p>每一局為「一運」，不限回合，一直進行到有人胡牌為止；若天池64張摸完仍無人胡牌，則為流局，以持有不易卦最多者為「守道勝」；不易卦張數相同則平手。</p>
+  <p>每三局為「一氣象」，氣象結束後可重新洗牌，並重新定天時。「三」為道之成，三局一象，恰與《易》之「三才而成道」相應。</p>
+
+  <h3>八、牌勢與行運提示</h3>
+  <ul>
+    <li>若局中坤、艮、蹇卦頻現，宜守，不宜爭。</li>
+    <li>若乾、泰、升卦漸聚，宜進，可趁勢推進。</li>
+    <li>若頤、復、中孚同現，主心誠則靈，可設「道心一局」。</li>
+    <li>若否、困、觀卦聚，主外阻內明，宜調心而後動。</li>
+  </ul>
+  <p>小訣：《易》曰：「觀其變而知通，觀其會而知進退。」行牌非博勝，而是察勢、悟心、通時。當你完成一局，不妨靜觀所成之卦，思其象、悟其理——那正是天地與你共行的一刻。</p>
+</section>
+
+<section id="ch4">
+  <h2 class="chapter">第四章　旋轉、榮胡與聽牌</h2>
+
+  <h3>一、旋轉成綜卦</h3>
+  <ul>
+    <li>選取的卦牌可以旋轉，變成它的綜卦（例：泰↔否、既濟↔未濟）。</li>
+    <li>不限制旋轉次數或時機：摸牌前、摸牌後、棄牌前皆可，同一張可來回旋轉，多張可各自旋轉。</li>
+    <li>旋轉後以新卦象參與配對、湊組、聽牌與胡牌判定；棄出時唱新卦名。</li>
+    <li>不易八卦旋轉後仍為自身（乾、坤、頤、大過、坎、離、小過、中孚）。</li>
+  </ul>
+  <div class="card-row">
+    <figure><img src="data:image/png;base64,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" alt="地天泰卦牌" /><figcaption>地天泰</figcaption></figure>
+    <span class="op">旋轉 ⇄</span>
+    <figure><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAAD4CAMAAABPG11xAAACf1BMVEVVqhzk4Ofi4OHi4OXj4+cvMi67zqnVyZzTyJ0OM4ffwkovT5aossmipKA6pBmt2KZfwRJ0tmBOaKNddal1t0gdQY7Syq7Ry6xiYGBfuCHcwVVedqnUurnivSjavk5nzyLivScGLYR7xELmuQ4GK4Tbwlq9w9HhwDGf0XX//wC5wdN10G9zh7OltGoAHn3bvUgAHnyAxUODlLq8wtHiwjzk02N2iLR1iLODlLviwjvgvC7/f38A//+Glro/fw+95eXavkn/AP/dv0v/AAAAAP9/fz9/f/+/vz+AvkWqqv/Bt8EAAADW1dYdQI7nuQHNy8z+/v7o5+bn5ub49e8SN4kjRZDW1tbmuQHX1tXLycnU09LLycrnuAHLysrmuQHV09Lm5eXT1ujKyc/Ny8vW1dXV1NIHLYVQqBHn5uR+fn5le60dQI7QyrbMy8vMy8vnuAK+vr7W1dRPpxTJzOJ/fwBVthgdQI7l2edwuStkxxRlwhzp5+UA/wBnthV//3/cwFIONIjOx7Dp5+XnuQe5ubvl4t6cmJd1iLODlLv28+xVuBBoaGdhuhwiRJDe4ONmzDPiwToTOIpXtRtVbqbcxWfZ0bDp5+VPqRLo5uUiRJA/vwDcvkrU1eTl2NgiRZAPNYgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbewHAAAAAoHRSTlMamCRg1Rtm6Vaq7WtbCggRUBJz4lqYoiQORqGhEPfwGWDPYzZraul3BgFpBpsHh1JrY6WhpR9s0dHRnQIBcwQJMQGZAQEEAgRjAxkC/Pz59wX8Efz8/BLQLRLPTpAxsK4t/GzRS5D7EUoC/NH5r49xBm8t+QISs3QJDitrAQ8C+Ytw0VMz/C38/EtUJi6R/QX80Sn8+/yxS4+rBHpMFtFxIPZ+EQAAEFVJREFUeNrtnYljE8cVxsWuW8uArIgUi1BhaIiJwTgXMW2hCTS9aydahLNoETJGXiIrYCOZmEBshI1DUlIgwSXhsuBf7Xsze5+zslZHok+HOTwzP31vjjejKzLeIYp0QbugTjoIagaFANoU6BegZoBWQcubBV1ughgM8QdtljYNWnzmppu6rvuqX9OzZ3gzqR7Qg9Vq6aA6kIogtbLIDVXfN0xq3djOF9DeMnWnJDCCkn6JhSMgFa/o7dheB3mXgLpVYDT6Q4SlHZYdFKU+0gjVYvGmk24Ekl5u0SRsALtDkXZXdlB8dIhIaihS9Uc0GZqwM9+0Qd1UCumlVVClamJGfz+wkj7ADlr88BkpE8GQ0HqKi0Wd2STDYLKOqoi3ikVkVccY/MNeGGX9LKDLMO8eHK9+WPziWQQdRMoIXvDOpMUg4bdHW6+H3PXjBX5Ai9gDissIUvUBrQqJ6zeLz24UoVdGFomddhcXrbqpdQK1Oyx6SDVUJSWw/f3oLvbVYukgC+hoIvL9MyiomRgp2vy09dDr129Yrd1744ZbFygaLV3UgBfpSCj2J6oMoGOJROI6sbE/YmRdMGh9ff2eQV95yfiL99YtWogsGvoAdtq9kf7FSDXmAYoJTLUaT/yjOpKAB32zf5GMH1rNwoKFc/2eyvoVk9bX9+5dj0TWbaTrCzoodFIS/usjo/GqsGxOqSLGBKZaTQyPDA8rg7xIB1FkwSalFQZLNSsB0hJ/ygk3FIIu0kbxfiQxKoybXXUATST0PhlxwNRAzR3gnsbmFHE7KKl6XatT6fy4skRGYvHR0ao3aHwkMZyIqONnYSFCrnZUIwdZLp38pAupx0yK/FqdNIQw1UQS8VHw1Ad0FBxV5w4j5mOzXjPrFUe95qvHmrdISkavAhpPuIDCkgT/D6GPgaP9JOykrBMl6juLLIzf+UqvasEc//5IYnR0eDgxkog5ggrVROJviZF4bHjEPNIfP/bjfMVVnqR4sbDCWgjXRDwWH4mDZ66g1eE4CIKfGE0o+o2n/vnuu6+D3iVS/vS6mzxrSmi6nogRCnfQ2AhyivFknAh//Lp5ihuUxMZdQJdLiQT8SkYUxQynit/gUV+GK35jA9uR1VZFkctwGSBNVZeX7aM+NpqEXwJQTtQ5NxDVXO0Wcrc5WVEr1BGNlBMzGTEplWEpLZWsoPGyCGtWRuJESeSyKDkny3KlUKgQXQxFFai/ALdcLifncnlUVhRrmQywiFLZETQu1AQBfBfFLOUE0Bypp1KZvzjfeMh5qgJRjqBm89AwOJVBUrAs4QSKSQB2UQUUOWUHL8+Tu03Jiks8BUNlmYBmJVEU0FJBTFlBl+OEU8hkDIaCn5WCznm+8aJxQtQKMRUsBeUBNEM8LQvxkmkw/bkaTyqgEHvysAgnlK+ERjmHt7k52gWU6CukKqggxKtWUIEqowVezmFEKvP4oEmlIaBSzeukFBSGE3pGgKygiqE4mLLoKPYYjAfWcXHOAHp205qZIT900DkVtIKeQvP5PI57SmoGHVf9FGqclMdflXVOxJxrBKED8nmTpxUYTjlsPZupCQromCOokKlxZNzhZFFQOEHn59AHtGIGpbSi/CEQmSbyF7iZPAXSHGm/lhFUS10c5WrqXF+goKSe82dnKNiMJX71uGh8pCgjKfY4nPRhMAlOoMsKJlxEaqgs64YSP2eop2bVC2qWSoqWAimsT9lsJuPoqGABlUngNUPVGtNWTQSXobQTKcQeLfUDhRsZ8/CwKnoPdcN0kkZjRFPuHH7dQKqMfJgXzaCCA2gG51E62yugQTgtfFYjbYZaSNW5VMbUhKOgkHwIJRdQHEx5bcwH9NPmrv8vWS0loNnsNAEVnUFFBJ02TU4aaDo0mUErdHHiPEGJo5w2loyRT7MFXu+nSqjTeuBdHTbGvlLAFCpLHMUs3hEUO29mmqNd1GxoOkzZOimSQicVRDKa3ECnLWMpfFALKQGdxtCzgOJC3xrQCjQOXZQBlLODppsHWsGJFAz1AhUo6DQny2QPAnlos0EvwoYCGp9mAOXA9dlZnnKq+edEyFLSU7Iprcj87Oy0f+gp6OzS0tKTJ09+At0GnQpBPT09d5QfcNNBeeCsH/R0Y2WFxjagKWgR2p0NAnrXAAqP93TDtUlQwT304VjpDZrxBuVMoLfD6qMuoHwbgt4hd3cIaM/tLT/h6dkSGUsUlMu4Tk9WUCiMXfT2BbjrOXXqQUPHvNv0NMuzgAo66JYtT+AhImIPgJ7qOfWAgPY0CtV1HpVneSbQaSPoTz0Q+Z5Tp06HOvAtg4lnAp1WQHl65EocPR2ysH9tIZ0U2gVQmaWPKqB84ciR+bkjRw6AZg6k0wcONGplP0CrOmDREaJDh7bn/EOPrNPTdMIvHP0t0auo/zHqVZvYy9HmdoC2w2DKek1PRlB++46+vpW+vr6HqMmQhW1AWysrKy/feGfb9tm7QUC3vfVWS0FrjKCHdqys3H/69NqlSy8uvfj405CkVPwC9PTp0/v37297+ZIBNGMHfYp1vPg0ZJlAd1BQMRDoNXAU9HHIwjauXbu2cyeAvrGt40BFD9BM+4DWMrVOAfVYmTLtAXr37jQ3zXUKqNeE3wVlBL1fP2hrJvyAoLD2Xmv+Wh/YUTUp+R3qs5CFbfShVl6+807HhD4Y6BK//fDh90B/QP0nZGEb7xF9cPTo9pzfvt4A2roDiKUv/Q8gzKDN3Nz1kM0diuf5u7Od4ajpSEdgATU4euHBgwcXHlxQ9KAxojWRO5OjgUFbdEgWGLQVffQJPYBof1DbYGIBrdBnb8hLCtITm3yS3uWJ+wlyTU+cJc+K4Kug8HnwjQCgd5cKHxhOSl79HEXvGyitXtNJydFDdwOAtvSkRF9ChSBJCVTy2WeT9NpQYToyidWqScmKLSkR2jjDf1kXaKsTZ6Y+2vI9U60L2mBQsQvaUNBaF7TBoOLPCZTXQFs44bOD9vXtbPpJyU7LibM7aA1BN1p8UuJ/NK6AgqNLah99aOijk43tmWp1k5OXLj28dK0P+uhOxjN8DXQWEufDRL9HfRuysA3a3NGjOz7IkacYWUDpVoS+7uls81/3JJOtCMcEyvMt3dzJ/qBiW5yU8OrKxALaytD/PEE7I/Tylx0zmHh8I1OzQz+P7xVUQi+ygPKz5KTk8GHlpIQcaHz7eWjSTkoOH8WTEjLhs4R+Q8YltEUnJbiE0he/+IByHCcjqCEpeagmD5PhJiV4UkJeUzLLZbkaE+iskpRQRy/Bg6bZQ6OTkkm8qElJ3041zfMD5WygrXmeyQ8U/8cC2pqzp58ZKHljQ6tB8a2hHQNa8wbl2gi01gVtZh/tDNBajb4rtA0mfO/Q20BhCW3Cvp46qiyhgUEtT99Mhvb0jSF70pKSbBBHW5PmqUkJAeV8QXnzU4yfhyzzU4zbeT7rA5pRQeVKE98bSN/LZnwXo0w+XUEUMwygfOt2oXwg0ApP3ipCd6F3QpZpF8oHc7TSwgMIH1BYlmpi+4GmnEDFNgQtd4qjnQ0qdkF/caB/6YI2GHS8g0GNJ84XmOQMwVLStNZvdCCoyAIaHSDqRf3IJGdQlpLYBm0uGl2NBgHd4KNDx469D/oj6gdfbYXrjxMX7Hb+uNW/8A/YxvtEb+7bNxSVN4KA7jt37tzU1NQZ1CdM6r3gAHp5D0NJbAPaghavXLmyFt1oBWhv2KCrbwYF3ePs6A9BQfd1QbugbqC1LmiDQcU2BOU6BbTW/qCSB6jUfqCi42DqTNBWJyUeoGro8yQpudKgpOSTzYDW/EHrCf1Eg0Ivs4PKldXobqKtqEdMuuyY4PcylMQ2aHNDoCjJ8Amo6A/awl0o/XRHZtBWbu48QMeS7eQoCT0l5Sygx1NW0AL9YGT8VNuz9FMu1c+6bNRb2egtPWF+K1tg0Fa8kox86nww0EK7hr5UtoK2bjApo14iPH6glcKq4aTkMpOcOy9LSf2kZHV1NWoClfxAV4c+0if8W+R2S9FWB8E/3rqsf9SsgfPRVhfRmrTq1An/uTrhM4HWdwABS2i6EQcQMu8LKknkw5E3AWpWfUkJrPV5d1DODFpfUpK2g+6pKynxAJU2D5p2AL1cDyifz/qC5vP4udgQ+jeDh94B9Gp9fTSf73jQv3cI6F+rHQL6JwuoXKgL9Krt1SL1geYIqOQEWuqCth/onqaAHjeD5jTQqc2BputamdhB+YK61k+1V+gFGnrJAHqlEaBXr9aTlOR4T1DOAJprlKPpehzN5fxADX10dWi3flRyi0WPLju97O7yI4ai1sTZGxQ4UwgKIt8tMTAwj5uDGdatiNsrBBmKzihbkfl52Irk6HeeEVDJFxRIt+i7u6sscgNlKGp+bR4DaJmC2r5WJN3UL5fQQFNd0GaB0ulJ7aOdA2o4Kgl3MOljaQsZS8FAV5WjkoHezc1PbOckhoOSaDDQ1aHn+ow/uHVwcBBn5kHTPD1oktuEP2iRofgtchmE6nfjucxHu58/f/72UNQbtIyrgKSNpug+XOwDJXq9TqD+S+gZZQFVV9C1aF6dRyXRBVQygEIZA+iZutd6Jk4T6BADKHitxB4cNeZPLKh1OXpGA6WcBkdFV1CRmGoCDUC6px7QM3ZD9/mHnqRPBlDVUpX0TMMdNXNSUHCU05Z6jz5qATVa6qNeh+/am+nd419wymjo2loSAJIKaDlm/r5QCloW9QmKgNosDQV0ymwoAZU8QUXxhGZpdN+awVIm1PpAp4ycCLo/CaGXpHLKAzQlWUAJKStqPaBTOqdq6H7qKBkxjqBSKsWVtdgDqJXUDzcgqKHScwZDFVBRcgcVU2WObpsMoJTUiOqqgTkHDRzzLXfOzImgEg6mslR2A5XIIiqRYQegRtJzYYGeM3MqoFLqBOCIZWfQcjlJxho6mty/ZiH1Yz1WB6hWtYETQIEijvmIE2gMQcVyKo6OJlVQSqqjempg3kEDxxhKXjFyUlCc6kUpZgVFVkCFAaUuTsn9RlIm1N2OoIyYagcFjZG5B0hOxAThuO0rtwGUgzkqpXTS1H6FVEX1h63HUa3yNc3Q/UmKSUFLNkch+DQpgWkKLE2OnRw7OfQ2CrLZ50Pk6q1owUGr7sWG1HqHhmhDb4+NnTw5NgagZNBD5N1AyZSgTPpJVJRqlUkFRzEUVFqJJqkIAMk9/gWcdlAghdEk0TwfuynHKVtnFF8ISWoDsP/g8CJxlBNA9G/eNYOWBKFcpnsneFh5RTmTwiBUOfN6HiqJGZiEjhs4TaClJDmDkCQ9i8Lxn4vi1iQXliDmOcyVMepKYk88Fcu7HEGRlARfib0B1Wpro6W3ozRcxi4quYGS4JMVP5WygoaFa2kAO52UTNE+CqvSuDOo8pyoSK4pdf+UzTdL2OdSZOZBSEkf8I6gsGiVy/FyCoYV3Elff/11ynALTVB5ufxvSDZwOJdjKVg6d5nJLKDju0rlUsysb2LfhCxowNwkuGnhtIP+SthV2mXTf8OT1kZJaxf/MO4Diqggctca7dqFt3F/0DZVF7QL2gXtgnZBu6Bd0DBBLVlso1Rir5cNlHzWTgigAart9tFfLOj/AVLUXy1Kf7I6AAAAAElFTkSuQmCC" alt="天地否卦牌" /><figcaption>天地否</figcaption></figure>
+    <figure><img src="data:image/png;base64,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" alt="山雷頤卦牌" /><figcaption>山雷頤（不易）<span class="sub">旋轉仍為頤</span></figcaption></figure>
+  </div>
+
+  <h3>二、榮胡</h3>
+  <ul>
+    <li>已聽牌者，遇對方打出的卦牌剛好是胡牌所需，即判定胡牌（榮胡），立即結算。</li>
+    <li>雙方對稱適用；聽牌自動進行中同樣生效。</li>
+    <li>榮胡計分與自摸相同（計分見第六章）；結算畫面不呈現得分。</li>
+  </ul>
+
+  <h3>三、聽牌與聽牌自動（電子對局版功能）</h3>
+  <ul>
+    <li>手牌差一張即胡時可宣告聽牌，並標示所聽的卦（分開標示榮胡聽／自摸聽）。</li>
+    <li>宣告聽牌後可啟動聽牌自動：自動摸牌、未胡自動棄新摸的牌，循環至胡牌或流局為止；中途可停止自動、回到手動。</li>
+    <li>聽牌宣告本身不加分。</li>
+  </ul>
+  <p>旋轉使同一張牌在「泰」與「否」之間往返，配對與湊組的可能性隨之開合——這是「變易為用」最直接的體現：牌未換，象已變，局勢因之而轉。</p>
+</section>
+
+<section id="ch5">
+<h2 class="chapter">第五章　行氣定案與胡局解卦</h2>
+
+<h3>一、行氣定案：不設行氣鎖定</h3>
+<p>正式版定案：電子對局版不設行氣鎖定——不設行氣鎖定按鈕、鎖定區與補摸流程，手牌全程可旋轉、可棄，胡牌直接以5張手牌判定（一組對卦＋一組湊組）。</p>
+<p>「行氣／三氣貫通」為本遊戲的概念源流，不列為現行必備流程；實體牌局的行氣玩法列為後續擴充方向（見第六章未來發展）。</p>
+
+<h3>二、胡局解卦</h3>
+<p>胡局不僅是勝負的劃分，更是「陰陽歸位」與觀象悟道的契機。解卦以最後完成胡牌的那張卦牌為主角：自摸為最後摸來配成對卦或湊組者，榮胡為對方打出的所需牌。</p>
+<p>呈現格式依附錄二範例：全卦名（下卦名下、上卦名上）、先天數與配色；不易卦列體卦德性，變易卦列綜卦對主題；其後完整呈現斷語原文與局勢解讀原文，不另加生成的「本局解讀」。</p>
+
+<h3>三、解卦範例：頤卦</h3>
+<div class="card-row">
+<figure><img src="data:image/png;base64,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" alt="山雷頤卦牌" /><figcaption>山雷頤</figcaption></figure>
+</div>
+<div class="gua">
+<h4>山雷頤（震下艮上）</h4>
+<p class="meta">先天數與配色：上艮7/下震4｜黑色<br />體卦德性：養德修身</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「慎言節食，養德修身；自求口實，正道昌吉。」局勢聚焦於內部積蓄、修養與資源滋養。胡得頤卦，提醒求問者當下應審視自身的需求與輸入輸出，切勿過度消耗或妄求外物。專注於充實自我才能與心性養護，養正則吉。</p>
+</div>
+</section>
+
+<section id="ch6">
+<h2 class="chapter">第六章　計分與未來發展</h2>
+
+<h3>一、計分</h3>
+<p>計分依下表辦理，自摸與榮胡相同；結算畫面不呈現得分與得分明細。</p>
+<table>
+<thead><tr><th>項目</th><th class="num">分數</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td>胡牌基本分</td><td class="num">10分</td><td>自摸與榮胡相同</td></tr>
+<tr><td>不易對</td><td class="num">+2分</td><td>對卦為不易八卦同卦對</td></tr>
+<tr><td>變易對</td><td class="num">+1分</td><td>對卦為變易綜卦對</td></tr>
+<tr><td>天時呼應</td><td class="num">+2分</td><td>胡牌牌組含本局天時卦，只計一次</td></tr>
+<tr><td>特殊役：泰—否「天地交泰」</td><td class="num">+2分</td><td>對卦為泰—否</td></tr>
+<tr><td>特殊役：既濟—未濟「成與未成」</td><td class="num">+2分</td><td>對卦為既濟—未濟</td></tr>
+<tr><td>氣感</td><td class="num">+1分</td><td>棄出的牌與對手上一張棄牌互為綜卦對（不易卦為同卦）時觸發</td></tr>
+<tr><td>守道勝</td><td class="num">+3分</td><td>流局時不易卦最多者；平手雙方0分</td></tr>
+</tbody>
+</table>
+<p>氣感定義：棄出的卦牌若與對手上一張棄牌互為綜卦對（不易卦則為同卦），視為氣機相感，立即加1分。</p>
+
+<h3>二、未來發展</h3>
+<p>以下為後續擴充方向，不屬本正式版現行規則：</p>
+<ul>
+<li><strong>氣籌定天時：</strong>實體版以擲氣籌（或取日卦）定天時，及其對變卦觸發的影響，列為後續擴充。</li>
+<li><strong>應卦：</strong>成象後他家以綜卦或錯卦反應的玩法，列為後續擴充。</li>
+<li><strong>後天階段：</strong>配合實體版行氣玩法的階段變化，列為後續擴充。</li>
+<li><strong>四象進度：</strong>初局（春）、中局（夏）、晚局（秋）、終局（冬）的進程玩法，列為後續擴充。</li>
+<li><strong>3人以上規則：</strong>多人局的人數、起手牌數、天池張數與輪序，列為後續擴充。</li>
+<li><strong>特殊役擴充：</strong>八不易胡等役滿玩法，列為後續擴充。</li>
+<li><strong>行氣實體版：</strong>實體牌局的行氣鎖定與三氣貫通玩法，列為後續擴充。</li>
+</ul>
+</section>
+
+<section id="app1">
+<h2 class="chapter">附錄一　電子對局版說明</h2>
+<p>電子對局版為免安裝網頁App：以瀏覽器開啟連結即可遊玩，亦可「加到主畫面」，點圖示全螢幕開啟，與安裝的App感覺相同，朋友以連結即可分享同玩。</p>
+<table>
+<thead><tr><th>項目</th><th>說明</th></tr></thead>
+<tbody>
+<tr><td>對手</td><td>電腦對手「靈動」，難度固定普通</td></tr>
+<tr><td>賽制</td><td>三局為一氣象，莊家輪替</td></tr>
+<tr><td>天時</td><td>每局定天時一卦</td></tr>
+<tr><td>操作</td><td>摸牌（引氣）、旋轉成綜卦、旋轉並胡牌（需旋轉才胡時一步完成）、聽牌／聽牌自動、榮胡、棄牌；新摸牌置手牌最右</td></tr>
+<tr><td>雙人對打</td><td>網路連線雙人對打：將雙人對打 html 檔傳給朋友，兩人以瀏覽器開啟同一檔案；一人建立房間取得 6 碼房號，另一人輸入房號加入，雙方按準備後開局。對打需網路，房主勿關閉或重載頁面（關閉或重載，房間即結束）</td></tr>
+<tr><td>聲音</td><td>棄牌唱名（64卦卦名語音）；勝負自動播放win／loss音效，平手不播</td></tr>
+<tr><td>結算</td><td>顯示勝負、胡牌牌組與解卦斷語；畫面不呈現比分、得分明細與動態說明</td></tr>
+<tr><td>行氣鎖定</td><td>不設（正式定案，見第五章）</td></tr>
+</tbody>
+</table>
+<h3>遊玩連結</h3>
+<p class="play-link"><a href="https://muse.ai/s/yi-jing-72bian-dui-ju-ban-nc6xvxa1xyjxzxnxh/bqiEV5JXWeiXAXLLr7r-cZD7b2O1STFoArMolbXuU9c">https://muse.ai/s/yi-jing-72bian-dui-ju-ban-nc6xvxa1xyjxzxnxh/bqiEV5JXWeiXAXLLr7r-cZD7b2O1STFoArMolbXuU9c</a></p>
+<p>手機開啟後，可由瀏覽器選單「加到主畫面」，之後點圖示即全螢幕開局。</p>
+<div class="note">
+<p>電子版規則與本手冊一致：起手4張、天池64張、原版慢局湊組、唯一胡型一組對卦＋一組湊組，旋轉不限次數時機，聽牌可榮胡。</p>
+</div>
+</section>
+
+<section id="app2">
+<h2 class="chapter">附錄二　六十四卦斷語全輯</h2>
+<p>當玩家完成「一組對卦＋一組湊組」宣告胡牌，遊戲便進入「窮變之極、復歸於常」的圓滿狀態。本附錄為全套72張牌組對應之六十四卦，提供專屬的&#12304;觀局悟心：最終斷語&#12305;。在對局結算或占卜時，可根據胡牌的核心卦象，對照本附錄，參悟當前局勢的定性、心境的修養方向與事態的演變趨勢。以下斷語與局勢解讀全收於本附錄。</p>
+
+<h3>第一部分：不易八卦（體卦常理）</h3>
+<p>不易八卦為天地八方之本（每卦2張，共16張），象徵常而不變的自然法則與常理定勢。胡牌手牌中若含有不易對卦，代表當前局勢根基穩固，有客觀規律可循。</p>
+
+<article class="gua" id="gua-乾為天">
+<h4>1. 乾為天（乾下乾上）</h4>
+<p class="meta">先天數與配色：上乾1/下乾1｜藍色｜體卦德性：剛健自強</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「剛健自強，天行不息；守正得位，自御其動。」局勢處於能量充沛、正道開展的極盛期。胡得乾卦，提示求問者當下宜發揮主動自強的精神，不憂不懼。然盛極需防剛過易折，應以天地之大德自持，穩健推進，方能自始至終維持光明通達之勢。</p>
+</article>
+<article class="gua" id="gua-坤為地">
+<h4>2. 坤為地（坤下坤上）</h4>
+<p class="meta">先天數與配色：上坤8/下坤8｜黃色｜體卦德性：厚德載物</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「厚德載物，順天應時；包容萬象，後獲其成。」局勢呈現極度柔順、包容與承載之象。胡得坤卦，提示當下切忌強行爭先或硬碰硬，應學大地之德，以退為進、廣納眾言。凡事順應大勢與環境需求，厚積薄發，終將迎來豐碩收穫。</p>
+</article>
+<article class="gua" id="gua-山雷頤">
+<h4>3. 山雷頤（震下艮上）</h4>
+<p class="meta">先天數與配色：上艮7/下震4｜黑色｜體卦德性：養德修身</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「慎言節食，養德修身；自求口實，正道昌吉。」局勢聚焦於內部積蓄、修養與資源滋養。胡得頤卦，提醒求問者當下應審視自身的需求與輸入輸出，切勿過度消耗或妄求外物。專注於充實自我才能與心性養護，養正則吉。</p>
+</article>
+<article class="gua" id="gua-澤風大過">
+<h4>4. 澤風大過（巽下兌上）</h4>
+<p class="meta">先天數與配色：上兌2/下巽5｜黑色｜體卦德性：棟樑之任</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「棟折，凶，獨立不懼；非常之局，勇擔大任。」局勢處於重壓臨門、臨界轉折的非常時期。胡得大過卦，象徵事態負載已達極限，然亦是展現棟樑之材的契機。求問者需有獨立不懼、遁世無悶的氣概，挺身承擔重任，方能化危機為轉機。</p>
+</article>
+<article class="gua" id="gua-坎為水">
+<h4>5. 坎為水（坎下坎上）</h4>
+<p class="meta">先天數與配色：上坎6/下坎6｜綠色｜體卦德性：陷險中正</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「水流不盈，行險不失；維心亨通，履險如夷。」局勢身處重重關卡與考驗之中。胡得坎卦，提示雖然眼前環境險阻重重，但水性至柔至剛，遇坎填坎。求問者只要保持內心誠信中正、信念不搖，順水流之勢而行，定能突破困境。</p>
+</article>
+<article class="gua" id="gua-離為火">
+<h4>6. 離為火（離下離上）</h4>
+<p class="meta">先天數與配色：上離3/下離3｜紅色｜體卦德性：明而麗物</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「明照四方，附麗正道；洞察秋毫，輝光日新。」局勢處於光明顯照、文采華美之時。胡得離卦，象徵智慧開啟與資源依托。求問者應明察秋毫，並尋找正當的依附對象或團隊；發揮文明與智慧的光輝，切忌孤火自焚，方能恆久放光。</p>
+</article>
+<article class="gua" id="gua-雷山小過">
+<h4>7. 雷山小過（艮下震上）</h4>
+<p class="meta">先天數與配色：上震4/下艮7｜黑色｜體卦德性：謹慎適度</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「飛鳥遺音，宜下不宜上；小過無咎，謹慎致祥。」局勢處於細節繁雜、稍有不慎即易出錯的階段。胡得小過卦，告誡求問者當下行動宜低調行事、務實收斂（宜下），不宜高調盲進（不宜上）。在細微之處保持敬畏與謹慎，方能化解小瑕疵。</p>
+</article>
+<article class="gua" id="gua-風澤中孚">
+<h4>8. 風澤中孚（兌下巽上）</h4>
+<p class="meta">先天數與配色：上巽5/下兌2｜黑色｜體卦德性：誠信中正</p>
+<p>&#12304;觀局悟心：最終斷語&#12305;「豚魚吉祥，信及豚魚；心中誠實，萬物相感。」局勢建立在極高的信任與心靈感應上。胡得中孚卦，提示成功之鑰全在於「誠信」二字。求問者只要以赤誠之心待人接物，必能感通他人、化解隔閡，獲得廣泛的認同與支持。</p>
+</article>
+
+<h3>第二部分：變易五十六卦（用卦流行）28對綜卦</h3>
+<p>變易五十六卦以28對綜卦互映呈現（每卦1張，共56張），象徵萬物動態流行與陰陽互轉。胡牌手牌中若含有變易綜卦對，代表事態處於轉折演變與對照開展之中。</p>
+
+<h4 class="pair-head">1. 屯卦與蒙卦<span class="theme">（綜卦對：初生與啟蒙）</span></h4>
+<article class="gua" id="gua-水雷屯">
+<h4>水雷屯（震下坎上）</h4>
+<p class="meta">上坎6/下震4｜黑色</p>
+<p>斷語：「萬物初生，草創維艱；盤桓利貞，宜建侯伯。」事業或局勢剛起步，雖面臨險阻與迷惘，但充滿生機。切忌急躁突進，應穩紮穩打建立基礎。</p>
+</article>
+<article class="gua" id="gua-山水蒙">
+<h4>山水蒙（坎下艮上）</h4>
+<p class="meta">上艮7/下坎6｜黑色</p>
+<p>斷語：「擊蒙啟蒙，聖人養正；虛心求教，明理通達。」局勢處於知識不足或經驗匱乏的啟蒙期。求問者應保持謙遜，主動向明師或專業求教，啟迪智慧。</p>
+</article>
+
+<h4 class="pair-head">2. 需卦與訟卦<span class="theme">（綜卦對：待時與爭理）</span></h4>
+<article class="gua" id="gua-水天需">
+<h4>水天需（乾下坎上）</h4>
+<p class="meta">上坎6/下乾1｜黑色</p>
+<p>斷語：「雲上於天，飲食宴樂；光亨貞吉，耐性待時。」前方雖有險阻，但時機未到。當下應放鬆心情、積蓄力量，待雲開見日之時再行出擊。</p>
+</article>
+<article class="gua" id="gua-天水訟">
+<h4>天水訟（坎下乾上）</h4>
+<p class="meta">上乾1/下坎6｜黑色</p>
+<p>斷語：「訟不可長，退讓為高；中途止爭，安分守己。」局勢出現分歧或爭議。求問者應明白爭強好勝必雙輸，適時讓步與和解才是上策。</p>
+</article>
+
+<h4 class="pair-head">3. 師卦與比卦<span class="theme">（綜卦對：組織與親附）</span></h4>
+<article class="gua" id="gua-地水師">
+<h4>地水師（坎下坤上）</h4>
+<p class="meta">上坤8/下坎6｜黃色</p>
+<p>斷語：「師出以律，嚴明紀律；容民蓄眾，統御有方。」局勢需要團隊協作與嚴密組織。求問者應樹立紀律與明確目標，以大局為重指引眾人。</p>
+</article>
+<article class="gua" id="gua-水地比">
+<h4>水地比（坤下坎上）</h4>
+<p class="meta">上坎6/下坤8｜綠色</p>
+<p>斷語：「水地親比，原筮元永；誠意相輔，眾志成城。」局勢利於尋求盟友與親密合作。應建立真心相待的夥伴關係，彼此支持，後順先吉。</p>
+</article>
+
+<h4 class="pair-head">4. 小畜卦與履卦<span class="theme">（綜卦對：聚力與慎行）</span></h4>
+<article class="gua" id="gua-風天小畜">
+<h4>風天小畜（乾下巽上）</h4>
+<p class="meta">上巽5/下乾1｜黑色</p>
+<p>斷語：「密雲不雨，自我西郊；蓄積實力，靜待時機。」能量正在聚集但力量尚薄，無法立刻大展宏圖。宜小有作為，密密累積實力。</p>
+</article>
+<article class="gua" id="gua-天澤履">
+<h4>天澤履（兌下乾上）</h4>
+<p class="meta">上乾1/下兌2｜黑色</p>
+<p>斷語：「履虎尾不咥人，亨；禮義慎行，步步為營。」局勢面臨高風險或強大對手（如履虎尾）。只要秉持禮節、遵從規範，便能化險為夷。</p>
+</article>
+
+<h4 class="pair-head">5. 泰卦與否卦<span class="theme">（綜卦對：通與塞）</span></h4>
+<article class="gua" id="gua-地天泰">
+<h4>地天泰（乾下坤上）</h4>
+<p class="meta">上坤8/下乾1｜黃色</p>
+<p>斷語：「天地交泰，小往大來；吉亨通達，把握時機。」局勢處於上下和睦、萬物通達的黃金期。應積極開展行動，順勢而為。</p>
+</article>
+<article class="gua" id="gua-天地否">
+<h4>天地否（坤下乾上）</h4>
+<p class="meta">上乾1/下坤8｜黃色</p>
+<p>斷語：「天地不交，大往小來；閉塞守正，君子儉德。」局勢面臨溝通脫節、閉塞不通的逆境。求問者應內收光芒、檢討自我，退守待變。</p>
+</article>
+
+<h4 class="pair-head">6. 同人卦與大有卦<span class="theme">（綜卦對：同志與富盛）</span></h4>
+<article class="gua" id="gua-天火同人">
+<h4>天火同人（離下乾上）</h4>
+<p class="meta">上乾1/下離3｜藍色</p>
+<p>斷語：「同人于野，亨；破除偏見，求同存異。」局勢強調跨越藩籬的大同合作。應放下私心與偏見，團結理念相同的志同道合者。</p>
+</article>
+<article class="gua" id="gua-火天大有">
+<h4>火天大有（乾下離上）</h4>
+<p class="meta">上離3/下乾1｜紅色</p>
+<p>斷語：「火在天上，大有收穫；遏惡揚善，順天休命。」局勢迎來極大的豐盛與成就。應秉持正道分潤成果，遏止邪念，方能永保富盛。</p>
+</article>
+
+<h4 class="pair-head">7. 謙卦與豫卦<span class="theme">（綜卦對：謙德與樂進）</span></h4>
+<article class="gua" id="gua-地山謙">
+<h4>地山謙（艮下坤上）</h4>
+<p class="meta">上坤8/下艮7｜黃色</p>
+<p>斷語：「裒多益寡，尊光卑不可逾；謙謙君子，卑以自牧。」謙遜為成功之基。越有成就越要低頭姿態，虛心待人，必得天地人之助。</p>
+</article>
+<article class="gua" id="gua-雷地豫">
+<h4>雷地豫（坤下震上）</h4>
+<p class="meta">上震4/下坤8｜黑色</p>
+<p>斷語：「雷出地奮，豫順以動；悅樂和順，防微杜漸。」局勢充滿生機與歡樂鼓舞。可順勢推進行動，但需防範過度沉溺娛樂而喪志。</p>
+</article>
+
+  <h4 class="pair-head">8. 隨卦與蠱卦<span class="theme">（綜卦對：順勢與革舊）</span></h4>
+  <article class="gua" id="gua-澤雷隨">
+    <h4>澤雷隨（震下兌上）</h4>
+    <p class="meta">上兌2/下震4｜黑色</p>
+    <p>斷語：「隨時隨順，隨風應變；擇善而從，無咎貞吉。」局勢需要靈活順應時勢與眾人期待。切忌固執己見，應擇善而從。</p>
+  </article>
+  <article class="gua" id="gua-山風蠱">
+    <h4>山風蠱（巽下艮上）</h4>
+    <p class="meta">上艮7/下巽5｜黑色</p>
+    <p>斷語：「幹父之蠱，革舊鼎新；整頓積弊，終則有始。」舊有體制或習慣已出現積弊。求問者應展現勇氣整頓內部亂象，大膽改革。</p>
+  </article>
+
+  <h4 class="pair-head">9. 臨卦與觀卦<span class="theme">（綜卦對：臨上與察下）</span></h4>
+  <article class="gua" id="gua-地澤臨">
+    <h4>地澤臨（兌下坤上）</h4>
+    <p class="meta">上坤8/下兌2｜黃色</p>
+    <p>斷語：「咸臨貞吉，督導親臨；親和臨下，防於未然。」運勢向上提升，適合親臨現場掌管事務。但應留意「八月有凶」，預防榮景後衰。</p>
+  </article>
+  <article class="gua" id="gua-風地觀">
+    <h4>風地觀（坤下巽上）</h4>
+    <p class="meta">上巽5/下坤8｜黑色</p>
+    <p>斷語：「盥而不薦，有孚顒若；靜觀沉思，洞察全景。」當前不宜冒進，應退後一步作為旁觀者靜心觀察。看清全局動向後再做決策。</p>
+  </article>
+
+  <h4 class="pair-head">10. 噬嗑卦與賁卦<span class="theme">（綜卦對：剛決與文飾）</span></h4>
+  <article class="gua" id="gua-火雷噬嗑">
+    <h4>火雷噬嗑（震下離上）</h4>
+    <p class="meta">上離3/下震4｜紅色</p>
+    <p>斷語：「雷電噬嗑，咬碎障礙；剛決果斷，明罰敕法。」遭遇明確的障礙或梗塞。求問者應展現雷霆手段與果斷決策，排除萬難。</p>
+  </article>
+  <article class="gua" id="gua-山火賁">
+    <h4>山火賁（離下艮上）</h4>
+    <p class="meta">上艮7/下離3｜黑色</p>
+    <p>斷語：「山下有火，文飾修飾；質樸為本，不可過飾。」適度的禮節與包裝能增添光彩。然應以實力與真誠為本，切勿徒有外表。</p>
+  </article>
+
+  <h4 class="pair-head">11. 剝卦與復卦<span class="theme">（綜卦對：衰與回生）</span></h4>
+  <article class="gua" id="gua-山地剝">
+    <h4>山地剝（坤下艮上）</h4>
+    <p class="meta">上艮7/下坤8｜黑色</p>
+    <p>斷語：「碩果不食，不利有攸往；順時忍耐，以退為守。」形勢處於陰盛陽衰、小人當道之極。當下宜忍耐守靜，切忌盲動，保存實力。</p>
+  </article>
+  <article class="gua" id="gua-地雷復">
+    <h4>地雷復（震下坤上）</h4>
+    <p class="meta">上坤8/下震4｜黃色</p>
+    <p>斷語：「朋來無咎，反復其道；一陽來復，萬物萌生。」經歷低谷後迎來轉機。新的希望與契機剛萌芽，應細心呵護，循序漸進。</p>
+  </article>
+
+  <h4 class="pair-head">12. 無妄卦與大畜卦<span class="theme">（綜卦對：守正與養德）</span></h4>
+  <article class="gua" id="gua-天雷無妄">
+    <h4>天雷無妄（震下乾上）</h4>
+    <p class="meta">上乾1/下震4｜藍色</p>
+    <p>斷語：「無妄之往，不期而獲；順乎天理，真實無妄。」應保持一顆純真無邪的心。不搞陰謀詭計，按天理行事，自能獲得意外收穫。</p>
+  </article>
+  <article class="gua" id="gua-山天大畜">
+    <h4>山天大畜（乾下艮上）</h4>
+    <p class="meta">上艮7/下乾1｜黑色</p>
+    <p>斷語：「剛健篤實，輝光日新；大有所蓄，蓄德養才。」局勢適合廣泛吸收知識、資源與人才。廣積厚發，等待適當時機爆發能量。</p>
+  </article>
+
+  <h4 class="pair-head">13. 咸卦與恆卦<span class="theme">（綜卦對：感通與恆久）</span></h4>
+  <article class="gua" id="gua-澤山咸">
+    <h4>澤山咸（艮下兌上）</h4>
+    <p class="meta">上兌2/下艮7｜黑色</p>
+    <p>斷語：「取女吉，虛心感應；無心之感，真情相通。」人際或合作充滿靈性與感應。應放下成見，以真誠之心互相體諒感通。</p>
+  </article>
+  <article class="gua" id="gua-雷風恆">
+    <h4>雷風恆（巽下震上）</h4>
+    <p class="meta">上震4/下巽5｜黑色</p>
+    <p>斷語：「立不易方，恆久有終；持之以恆，安守本分。」成功在於持久與堅持。確立目標後應經得起時間考驗，不可一日三變。</p>
+  </article>
+
+  <h4 class="pair-head">14. 遯卦與大壯卦<span class="theme">（綜卦對：退與進）</span></h4>
+  <article class="gua" id="gua-天山遯">
+    <h4>天山遯（艮下乾上）</h4>
+    <p class="meta">上乾1/下艮7｜藍色</p>
+    <p>斷語：「遠小人，不惡而嚴；明哲保身，適時退隱。」局勢不利時應懂得主動撤退或保持距離。退避非軟弱，而是聰明的戰略保存。</p>
+  </article>
+  <article class="gua" id="gua-雷天大壯">
+    <h4>雷天大壯（乾下震上）</h4>
+    <p class="meta">上震4/下乾1｜黑色</p>
+    <p>斷語：「羝羊觸藩，贏其角；大壯利貞，切忌莽撞。」氣勢極盛、力量強大。然切忌盲目逞勇衝撞規矩，否則易受困尷尬境地。</p>
+  </article>
+
+  <h4 class="pair-head">15. 晉卦與明夷卦<span class="theme">（綜卦對：光明與晦暗）</span></h4>
+  <article class="gua" id="gua-火地晉">
+    <h4>火地晉（坤下離上）</h4>
+    <p class="meta">上離3/下坤8｜紅色</p>
+    <p>斷語：「康侯用錫馬蕃庶，晝日三接；順行上升，展露頭角。」才華獲得賞識，運勢如日中天。應把握機會積極表現，廣結善緣。</p>
+  </article>
+  <article class="gua" id="gua-地火明夷">
+    <h4>地火明夷（離下坤上）</h4>
+    <p class="meta">上坤8/下離3｜黃色</p>
+    <p>斷語：「箕子之貞，明入地中；韜光養晦，內明外柔。」環境艱難或遭人嫉妒猜忌。應隱藏鋒芒、忍辱負重，內心保持清明。</p>
+  </article>
+
+  <h4 class="pair-head">16. 家人卦與睽卦<span class="theme">（綜卦對：合與離）</span></h4>
+  <article class="gua" id="gua-風火家人">
+    <h4>風火家人（離下巽上）</h4>
+    <p class="meta">上巽5/下離3｜黑色</p>
+    <p>斷語：「女正位乎內，男正位乎外；正家而天下定，各安其位。」內部秩序與家庭和睦為事業基石。明確內部職責分工，家齊則萬事興。</p>
+  </article>
+  <article class="gua" id="gua-火澤睽">
+    <h4>火澤睽（兌下離上）</h4>
+    <p class="meta">上離3/下兌2｜紅色</p>
+    <p>斷語：「睽孤，見豕負塗；小事吉，同中求異。」意見分歧、猜忌離心。應理解差異性，從小事尋求共識，不可強求一致。</p>
+  </article>
+
+  <h4 class="pair-head">17. 蹇卦與解卦<span class="theme">（綜卦對：困頓與解除）</span></h4>
+  <article class="gua" id="gua-水山蹇">
+    <h4>水山蹇（艮下坎上）</h4>
+    <p class="meta">上坎6/下艮7｜綠色</p>
+    <p>斷語：「利西南，不利東北；見險思止，反身修德。」前方道路艱難阻礙。應暫停盲目衝鋒，反省自身缺點，尋求貴人指引。</p>
+  </article>
+  <article class="gua" id="gua-雷水解">
+    <h4>雷水解（坎下震上）</h4>
+    <p class="meta">上震4/下坎6｜黑色</p>
+    <p>斷語：「夙夜匪懈，雷雨作而百果草木皆甲拆；解除困頓，宜快宜速。」雨過天晴，困局獲得釋放。行動應果斷迅速，及早恢復平靜與新秩序。</p>
+  </article>
+
+  <h4 class="pair-head">18. 損卦與益卦<span class="theme">（綜卦對：減與增）</span></h4>
+  <article class="gua" id="gua-山澤損">
+    <h4>山澤損（兌下艮上）</h4>
+    <p class="meta">上艮7/下兌2｜黑色</p>
+    <p>斷語：「懲忿窒慾，損下益上；損己利人，長遠得益。」當前需要適度犧牲短期利益或克制慾望。短期的付出與減省，將換來長遠的獲益。</p>
+  </article>
+  <article class="gua" id="gua-風雷益">
+    <h4>風雷益（震下巽上）</h4>
+    <p class="meta">上巽5/下震4｜黑色</p>
+    <p>斷語：「風雷益，見善則遷，有過則改；積極進取，利益大眾。」運勢向上增益。應抓住機遇拓展事業，同時見賢思齊，將收益回饋大眾。</p>
+  </article>
+
+  <h4 class="pair-head">19. 夬卦與姤卦<span class="theme">（綜卦對：決與遇）</span></h4>
+  <article class="gua" id="gua-澤天夬">
+    <h4>澤天夬（乾下兌上）</h4>
+    <p class="meta">上兌2/下乾1｜黑色</p>
+    <p>斷語：「揚于王庭，孚號有厲；果斷決裂，公開透明。」到了必須徹底決裂或處置問題的時刻。行動應公開透明、果斷無私，防範反撲。</p>
+  </article>
+  <article class="gua" id="gua-天風姤">
+    <h4>天風姤（巽下乾上）</h4>
+    <p class="meta">上乾1/下巽5｜藍色</p>
+    <p>斷語：「天下有風，女壯勿用；不期而遇，慎防陰柔不軌。」遭遇意外的相遇或機會。然需保持警覺，防止背後潛藏不健康的誘惑或威脅。</p>
+  </article>
+
+  <h4 class="pair-head">20. 萃卦與升卦<span class="theme">（綜卦對：聚與升進）</span></h4>
+  <article class="gua" id="gua-澤地萃">
+    <h4>澤地萃（坤下兌上）</h4>
+    <p class="meta">上兌2/下坤8｜黑色</p>
+    <p>斷語：「澤上於地，假廟立祀；資源聚攏，凝聚人心。」人才、資金與資源大量匯聚。應建立健全的領導體系與共同信仰，善用合力。</p>
+  </article>
+  <article class="gua" id="gua-地風升">
+    <h4>地風升（巽下坤上）</h4>
+    <p class="meta">上坤8/下巽5｜黃色</p>
+    <p>斷語：「柔以時升，積小成高；穩步上升，南征吉。」如樹木從小苗漸漸長成大樹。事態處於穩定上升期，宜堅持不懈，一步一腳印。</p>
+  </article>
+
+  <h4 class="pair-head">21. 困卦與井卦<span class="theme">（綜卦對：窮與資源）</span></h4>
+  <article class="gua" id="gua-澤水困">
+    <h4>澤水困（坎下兌上）</h4>
+    <p class="meta">上兌2/下坎6｜黑色</p>
+    <p>斷語：「困于石，據于蒺藜；身困心不困，固守君子之道。」處境極度匱乏與艱難。然強者「身困心不困」，應保持內心高潔，沉著應對。</p>
+  </article>
+  <article class="gua" id="gua-水風井">
+    <h4>水風井（巽下坎上）</h4>
+    <p class="meta">上坎6/下巽5｜綠色</p>
+    <p>斷語：「井養而不窮，往來井井；修繕井德，源源不絕。」資源一直都在，關鍵在於開發與維護。應重視基礎建設與人才培育，源遠流長。</p>
+  </article>
+
+<h4 class="pair-head">22. 革卦與鼎卦<span class="theme">（綜卦對：變革與成器）</span></h4>
+<article class="gua" id="gua-澤火革">
+<h4>澤火革（離下兌上）</h4>
+<p class="meta">上兌2/下離3｜黑色</p>
+<p>斷語：「己日乃孚，革而信之；順天應人，大膽變革。」舊事物已不符合時代需求。到了必須推陳出新、打破常規的轉折點，變革順人心。</p>
+</article>
+<article class="gua" id="gua-火風鼎">
+<h4>火風鼎（巽下離上）</h4>
+<p class="meta">上離3/下巽5｜紅色</p>
+<p>斷語：「木上有火，鼎革成器；確立新制，鼎立天下。」革新之後建立了全新的局面與權威。應重用人才、確立制度，安定人心。</p>
+</article>
+
+<h4 class="pair-head">23. 震卦與艮卦<span class="theme">（綜卦對：動與止）</span></h4>
+<article class="gua" id="gua-震為雷">
+<h4>震為雷（震下震上）</h4>
+<p class="meta">上震4/下震4｜黑色</p>
+<p>斷語：「洊雷震，驚遠懼邇；震驚百里，笑言啞啞。」突如其來的變故或衝擊臨門。臨危不亂者方為英雄，應保持冷靜，化驚恐為警惕。</p>
+</article>
+<article class="gua" id="gua-艮為山">
+<h4>艮為山（艮下艮上）</h4>
+<p class="meta">上艮7/下艮7｜黑色</p>
+<p>斷語：「艮其背，不獲其身；動靜思止，安守其位。」到了應停止盲動、靜定內省的時刻。抑止不當的慾望，該止則止，適可而止。</p>
+</article>
+
+<h4 class="pair-head">24. 漸卦與歸妹卦<span class="theme">（綜卦對：漸進與歸正）</span></h4>
+<article class="gua" id="gua-風山漸">
+<h4>風山漸（艮下巽上）</h4>
+<p class="meta">上巽5/下艮7｜黑色</p>
+<p>斷語：「鴻漸於陸，女歸吉；循序漸進，順理成章。」如鴻雁飛行般按部就班。不可急功近利，照著既定步驟推進，終將圓滿。</p>
+</article>
+<article class="gua" id="gua-雷澤歸妹">
+<h4>雷澤歸妹（兌下震上）</h4>
+<p class="meta">上震4/下兌2｜黑色</p>
+<p>斷語：「征凶，無攸利；感情用事，切防名不副實。」衝動行事或動機不純易帶來不良後果。應回歸名分與原則，不可因個人好惡毀規矩。</p>
+</article>
+
+<h4 class="pair-head">25. 豐卦與旅卦<span class="theme">（綜卦對：盛滿與漂泊）</span></h4>
+<article class="gua" id="gua-雷火豐">
+<h4>雷火豐（離下震上）</h4>
+<p class="meta">上震4/下離3｜黑色</p>
+<p>斷語：「日中則昃，月盈則食；豐大盛滿，宜日中宜照。」事業到達盛極一時頂峰。盛極必衰為自然規律，應在光輝時刻居安思危、分潤大眾。</p>
+</article>
+<article class="gua" id="gua-火山旅">
+<h4>火山旅（艮下離上）</h4>
+<p class="meta">上離3/下艮7｜紅色</p>
+<p>斷語：「鳥焚其巢，旅瑣瑣；身處異鄉，謙卑安分。」處於動盪不安或外移漂泊狀態。應恪守作客之道，低調謙遜，不可隨意招惹是非。</p>
+</article>
+
+<h4 class="pair-head">26. 巽卦與兌卦<span class="theme">（綜卦對：入與悅）</span></h4>
+<article class="gua" id="gua-巽為風">
+<h4>巽為風（巽下巽上）</h4>
+<p class="meta">上巽5/下巽5｜黑色</p>
+<p>斷語：「隨風巽，申命行事；順入無間，謙遜申命。」策略應如微風般無孔不入、柔順滲透。重複申明理念，以柔克剛，漸進影響。</p>
+</article>
+<article class="gua" id="gua-兌為澤">
+<h4>兌為澤（兌下兌上）</h4>
+<p class="meta">上兌2/下兌2｜黑色</p>
+<p>斷語：「麗澤兌，朋友講習；和悅相處，樂天知命。」和樂融融的互動環境。適合與朋友交流學習、分享快樂，但防諂媚阿臾。</p>
+</article>
+
+<h4 class="pair-head">27. 渙卦與節卦<span class="theme">（綜卦對：散與約）</span></h4>
+<article class="gua" id="gua-風水渙">
+<h4>風水渙（坎下巽上）</h4>
+<p class="meta">上巽5/下坎6｜黑色</p>
+<p>斷語：「風行水上，渙奔散；化解凝聚，大興變革。」隔閡或聚攏的壓力獲得化解分散。適合吹散陰霾、拯救危機，重新整合資源。</p>
+</article>
+<article class="gua" id="gua-水澤節">
+<h4>水澤節（兌下坎上）</h4>
+<p class="meta">上坎6/下兌2｜綠色</p>
+<p>斷語：「澤上有水，節制度數；苦節不可貞，適度約束。」制度與節制是維持運作的關鍵。然節制應適度自然，不可過度嚴苛導致窒礙難行。</p>
+</article>
+
+<h4 class="pair-head">28. 既濟卦與未濟卦<span class="theme">（綜卦對：成與未成）</span></h4>
+<article class="gua" id="gua-水火既濟">
+<h4>水火既濟（離下坎上）</h4>
+<p class="meta">上坎6/下離3｜綠色</p>
+<p>斷語：「水在火上，既濟亨小；功成名就，慎防衰退。」萬事俱備、大功告成。然「初吉終亂」，成功之後更要防微杜漸，防止下滑。</p>
+</article>
+<article class="gua" id="gua-火水未濟">
+<h4>火水未濟（坎下離上）</h4>
+<p class="meta">上離3/下坎6｜紅色</p>
+<p>斷語：「火在水上，未濟亨；永無止境，新局再開。」事物尚未終結，充滿無窮可能性。保持熱情與警惕，整備行裝，迎接下一次循環。</p>
+</article>
+</section>
+
+<section id="closing">
+<h2 class="chapter">結語：從牌局運轉到人生自性</h2>
+<p>《易經72變》手冊言：「懂局者，觀人亦明；悟牌者，觀心亦透。」這六十四卦&#12304;觀局悟心：最終斷語&#12305;，不僅是胡牌時的解卦終點，更是玩家在日常生活中「以變觀常，以常御變」的精神地圖。</p>
+<p>一局之終，萬象之始。當胡局完成，局未盡，道未休。每一場對局，都是一次「易」的演繹；每一次摸棄之間，皆是陰陽推移、時運流轉。懂局者，觀人亦明；悟牌者，觀心亦透。是以玩《易經72變》，不僅為勝負之樂，更為「修易之道」。</p>
+<p>當你完成一局對驗，靜觀手牌之際，願這些斷語能點亮靈台，助你在人生大局中審時度勢、圓滿順行。</p>
+</section>
+
+<section id="index64">
+<h2 class="chapter">六十四卦索引</h2>
+<div class="index64">
+<a href="#gua-乾為天">乾為天</a><a href="#gua-坤為地">坤為地</a><a href="#gua-山雷頤">山雷頤</a><a href="#gua-澤風大過">澤風大過</a>
+<a href="#gua-坎為水">坎為水</a><a href="#gua-離為火">離為火</a><a href="#gua-雷山小過">雷山小過</a><a href="#gua-風澤中孚">風澤中孚</a>
+<a href="#gua-水雷屯">水雷屯</a><a href="#gua-山水蒙">山水蒙</a><a href="#gua-水天需">水天需</a><a href="#gua-天水訟">天水訟</a>
+<a href="#gua-地水師">地水師</a><a href="#gua-水地比">水地比</a><a href="#gua-風天小畜">風天小畜</a><a href="#gua-天澤履">天澤履</a>
+<a href="#gua-地天泰">地天泰</a><a href="#gua-天地否">天地否</a><a href="#gua-天火同人">天火同人</a><a href="#gua-火天大有">火天大有</a>
+<a href="#gua-地山謙">地山謙</a><a href="#gua-雷地豫">雷地豫</a><a href="#gua-澤雷隨">澤雷隨</a><a href="#gua-山風蠱">山風蠱</a>
+<a href="#gua-地澤臨">地澤臨</a><a href="#gua-風地觀">風地觀</a><a href="#gua-火雷噬嗑">火雷噬嗑</a><a href="#gua-山火賁">山火賁</a>
+<a href="#gua-山地剝">山地剝</a><a href="#gua-地雷復">地雷復</a><a href="#gua-天雷無妄">天雷無妄</a><a href="#gua-山天大畜">山天大畜</a>
+<a href="#gua-澤山咸">澤山咸</a><a href="#gua-雷風恆">雷風恆</a><a href="#gua-天山遯">天山遯</a><a href="#gua-雷天大壯">雷天大壯</a>
+<a href="#gua-火地晉">火地晉</a><a href="#gua-地火明夷">地火明夷</a><a href="#gua-風火家人">風火家人</a><a href="#gua-火澤睽">火澤睽</a>
+<a href="#gua-水山蹇">水山蹇</a><a href="#gua-雷水解">雷水解</a><a href="#gua-山澤損">山澤損</a><a href="#gua-風雷益">風雷益</a>
+<a href="#gua-澤天夬">澤天夬</a><a href="#gua-天風姤">天風姤</a><a href="#gua-澤地萃">澤地萃</a><a href="#gua-地風升">地風升</a>
+<a href="#gua-澤水困">澤水困</a><a href="#gua-水風井">水風井</a><a href="#gua-澤火革">澤火革</a><a href="#gua-火風鼎">火風鼎</a>
+<a href="#gua-震為雷">震為雷</a><a href="#gua-艮為山">艮為山</a><a href="#gua-風山漸">風山漸</a><a href="#gua-雷澤歸妹">雷澤歸妹</a>
+<a href="#gua-雷火豐">雷火豐</a><a href="#gua-火山旅">火山旅</a><a href="#gua-巽為風">巽為風</a><a href="#gua-兌為澤">兌為澤</a>
+<a href="#gua-風水渙">風水渙</a><a href="#gua-水澤節">水澤節</a><a href="#gua-水火既濟">水火既濟</a><a href="#gua-火水未濟">火水未濟</a>
+</div>
+</section>
+
+<section id="revisions">
+<h2 class="chapter">修訂紀錄</h2>
+<table>
+<thead><tr><th>日期</th><th>內容</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">2026年12月16日</td><td>《易經72變規則手冊》修訂版（副題「以卦為牌、以變為道」）</td></tr>
+<tr><td style="white-space:nowrap">2026年12月17日</td><td>正式版：標語定為「占卜 × 遊戲 × 易學」；旋轉成綜卦、榮胡、聽牌與聽牌自動、不設行氣鎖定與計分定為正式規則；附錄二斷語全收</td></tr>
+</tbody>
+</table>
+</section>
+
+</main>
+
+<footer>
+<p class="motto">以卦為牌、以變為道</p>
+<p>《易經72變規則手冊》（正式版）・作者：陳易生・2026年12月17日</p>
+</footer>
+
+<button id="to-toc" type="button">回到目錄</button>
+<script>
+(function () {
+var btn = document.getElementById('to-toc');
+function onScroll() {
+if (window.scrollY > 700) { btn.classList.add('show');}
+else { btn.classList.remove('show');}
+}
+window.addEventListener('scroll', onScroll, { passive: true});
+onScroll();
+btn.addEventListener('click', function () {
+document.getElementById('toc').scrollIntoView({ behavior: 'smooth'});
+});
+})();
+</script>
+</body>
+</html>
